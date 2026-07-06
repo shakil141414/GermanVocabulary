@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>{{ TITLE }}</title>
+
+<style>
+
+/* ===========================================
+PAGE
+=========================================== */
+
+@page{
+
+    size:A4 landscape;
+
+    margin:12mm;
+
+}
+
+/* ===========================================
+FONT
+=========================================== */
+
+@font-face{
+
+    font-family:"Bangla";
+
+    src:url("../fonts/NotoSansBengali-Regular.ttf");
+
+}
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+body{
+
+    font-family:
+
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:#ffffff;
+
+    color:#222;
+
+    font-size:13px;
+
+}
+
+.page{
+
+    width:100%;
+
+}
+
+/* ===========================================
+HEADER
+=========================================== */
+
+.header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:8px 12px;
+
+}
+
+.logo{
+
+    width:55px;
+
+    height:55px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.logo img{
+
+    width:48px;
+
+    height:48px;
+
+    object-fit:contain;
+
+}
+
+.title-box{
+
+    flex:1;
+
+    text-align:center;
+
+}
+
+.title-box h1{
+
+    font-size:30px;
+
+    color:#123C87;
+
+    font-weight:800;
+
+    letter-spacing:.3px;
+
+}
+
+.title-box p{
+
+    margin-top:2px;
+
+    font-size:12px;
+
+    color:#666;
+
+}
+
+.author{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:6px 10px;
+
+    border:1px solid #D8E4F5;
+
+    border-radius:10px;
+
+    background:#FAFCFF;
+
+}
+
+.avatar{
+
+    width:34px;
+
+    height:34px;
+
+    border-radius:50%;
+
+    background:#123C87;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:16px;
+
+}
+
+.author small{
+
+    font-size:9px;
+
+    color:#888;
+
+}
+
+.author h3{
+
+    margin-top:2px;
+
+    font-size:13px;
+
+    color:#123C87;
+
+    font-weight:700;
+
+}
+
+.version{
+
+    font-size:8px;
+
+    color:#999;
+
+}
+
+.line{
+
+    height:2px;
+
+    background:#123C87;
+
+    margin:8px 0 10px;
+
+}
+/* ===========================================
+INFO BAR (COMPACT)
+=========================================== */
+
+.cards{
+
+    display:flex;
+
+    gap:8px;
+
+    margin-bottom:10px;
+
+}
+
+.card{
+
+    flex:1;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:6px 10px;
+
+    border:1px solid #D9E4F5;
+
+    border-radius:8px;
+
+    background:#FFFFFF;
+
+    box-shadow:0 1px 4px rgba(0,0,0,.04);
+
+}
+
+.icon{
+
+    width:30px;
+
+    height:30px;
+
+    border-radius:7px;
+
+    background:#123C87;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:15px;
+
+    flex-shrink:0;
+
+}
+
+.card-text{
+
+    display:flex;
+
+    flex-direction:column;
+
+    line-height:1.1;
+
+}
+
+.card-text span{
+
+    font-size:9px;
+
+    color:#777;
+
+}
+
+.card-text h2{
+
+    margin-top:1px;
+
+    font-size:17px;
+
+    color:#123C87;
+
+    font-weight:700;
+
+}
+
+/* ===========================================
+TABLE
+=========================================== */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    table-layout:fixed;
+
+    border-radius:8px;
+
+    overflow:hidden;
+
+}
+
+thead{
+
+    background:#123C87;
+
+}
+
+th{
+
+    padding:8px 6px;
+
+    color:white;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    text-align:center;
+
+}
+
+td{
+
+    padding:6px 8px;
+
+    border-bottom:1px solid #E6E6E6;
+
+    font-size:12px;
+
+    color:#333;
+
+    vertical-align:middle;
+
+}
+
+tbody tr:nth-child(even){
+
+    background:#F8FBFF;
+
+}
+
+tbody tr:nth-child(odd){
+
+    background:#FFFFFF;
+
+}
+
+/* ===========================================
+COLUMN SIZE
+=========================================== */
+
+th:nth-child(1),
+td:nth-child(1){
+
+    width:45px;
+
+    text-align:center;
+
+    font-weight:bold;
+
+}
+
+th:nth-child(2){
+
+    width:120px;
+
+}
+
+th:nth-child(3){
+
+    width:140px;
+
+}
+
+th:nth-child(4){
+
+    width:240px;
+
+}
+
+th:nth-child(5){
+
+    width:240px;
+
+}
+
+th:nth-child(6){
+
+    width:110px;
+
+}
+/* ===========================================
+BANGLA & GERMAN
+=========================================== */
+
+th:nth-child(3),
+th:nth-child(5),
+
+td:nth-child(3),
+td:nth-child(5){
+
+    font-family:"Bangla";
+
+    font-size:13px;
+
+    line-height:1.4;
+
+}
+
+td:nth-child(2){
+
+    color:#123C87;
+
+    font-weight:600;
+
+}
+
+td:nth-child(4){
+
+    font-style:italic;
+
+    color:#444;
+
+}
+
+td:nth-child(6){
+
+    text-align:center;
+
+    white-space:nowrap;
+
+    color:#666;
+
+    font-size:11px;
+
+}
+
+/* ===========================================
+FOOTER
+=========================================== */
+
+.footer{
+
+    margin-top:8px;
+
+    padding-top:6px;
+
+    border-top:1px solid #123C87;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    font-size:10px;
+
+    color:#666;
+
+}
+
+.footer strong{
+
+    color:#123C87;
+
+}
+
+/* ===========================================
+PRINT
+=========================================== */
+
+thead{
+
+    display:table-header-group;
+
+}
+
+tfoot{
+
+    display:table-footer-group;
+
+}
+
+table{
+
+    page-break-inside:auto;
+
+}
+
+tr{
+
+    page-break-inside:avoid;
+
+    page-break-after:auto;
+
+}
+
+.page-number::after{
+
+    content:counter(page);
+
+}
+
+/* ===========================================
+SMALL POLISH
+=========================================== */
+
+.line{
+
+    box-shadow:none;
+
+}
+
+.header{
+
+    margin-bottom:2px;
+
+}
+
+.cards{
+
+    margin-bottom:8px;
+
+}
+
+.card{
+
+    box-shadow:none;
+
+}
+
+table{
+
+    box-shadow:none;
+
+    border:1px solid #D8E4F5;
+
+}
+
+tbody tr:hover{
+
+    background:#F8FBFF;
+
+}
+
+th{
+
+    letter-spacing:.2px;
+
+}
+
+.title-box h1{
+
+    text-shadow:none;
+
+}
+
+.logo img{
+
+    display:block;
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+    <div class="logo">
+
+        <img src="{{ LOGO }}">
+
+    </div>
+
+    <div class="title-box">
+
+        <h1>{{ TITLE }}</h1>
+
+        <p>Learn • Practice • Remember</p>
+
+    </div>
+
+    <div class="author">
+
+        <div class="avatar">
+
+            👤
+
+        </div>
+
+        <div>
+
+            <small>
+
+                Generated By
+
+            </small>
+
+            <h3>
+
+                SHAKIL AHAMED
+
+            </h3>
+
+            <div class="version">
+
+                Version 2.0
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="line"></div>
+
+<!-- ================= INFO BAR ================= -->
+
+<div class="cards">
+
+    <div class="card">
+
+        <div class="icon">
+
+            📋
+
+        </div>
+
+        <div class="card-text">
+
+            <span>
+
+                Range
+
+            </span>
+
+            <h2>
+
+                {{ RANGE }}
+
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="icon">
+
+            📚
+
+        </div>
+
+        <div class="card-text">
+
+            <span>
+
+                Total Words
+
+            </span>
+
+            <h2>
+
+                {{ TOTAL }}
+
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="icon">
+
+            📅
+
+        </div>
+
+        <div class="card-text">
+
+            <span>
+
+                Export Date
+
+            </span>
+
+            <h2>
+
+                {{ DATE }}
+
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= TABLE ================= -->
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>No</th>
+
+<th>German</th>
+
+<th>বাংলা অর্থ</th>
+
+<th>German Sentence</th>
+
+<th>বাংলা বাক্য</th>
+
+<th>Date</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{{ TABLE_ROWS }}
+
+</tbody>
+
+</table>
+<!-- ================= FOOTER ================= -->
+
+<div class="footer">
+
+    <div>
+
+        <strong>German Vocabulary Manager</strong>
+
+    </div>
+
+    <div>
+
+        Generated By :
+        <strong>SHAKIL AHAMED</strong>
+
+    </div>
+
+    <div>
+
+        <!-- Page
+        <span class="page-number"></span> -->
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

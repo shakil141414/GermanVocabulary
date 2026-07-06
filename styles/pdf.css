@@ -1,0 +1,482 @@
+@page{
+
+    size:A4 landscape;
+
+    margin:20px;
+
+}
+
+@font-face{
+
+    font-family:"Bangla";
+
+    src:url("../fonts/NotoSansBengali-Regular.ttf");
+
+}
+
+body{
+
+    margin:0;
+
+    padding:0;
+
+    font-family:"Segoe UI",Arial,sans-serif;
+
+    background:white;
+
+    color:#222;
+
+}
+
+.page{
+
+    width:100%;
+
+}
+
+.header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+}
+
+.logo{
+
+    font-size:55px;
+
+    width:90px;
+
+    text-align:center;
+
+}
+
+.title-box{
+
+    flex:1;
+
+    text-align:center;
+
+}
+
+.title-box h1{
+
+    margin:0;
+
+    color:#153E90;
+
+    font-size:34px;
+
+    font-weight:700;
+
+}
+
+.title-box p{
+
+    margin-top:6px;
+
+    color:#666;
+
+    font-size:18px;
+
+}
+
+.author{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.avatar{
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:50%;
+
+    background:#153E90;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:28px;
+
+}
+
+.author small{
+
+    color:#666;
+
+    font-size:11px;
+
+}
+
+.author h3{
+
+    margin:3px 0 0;
+
+    color:#153E90;
+
+    font-size:16px;
+
+}
+
+.line{
+
+    height:3px;
+
+    background:#153E90;
+
+    margin-bottom:22px;
+
+}
+/* ===========================
+   INFO CARDS
+=========================== */
+
+.cards{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:25px;
+
+    margin-bottom:25px;
+
+}
+
+.card{
+
+    flex:1;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    background:white;
+
+    border:1px solid #D8E2F1;
+
+    border-radius:12px;
+
+    padding:18px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+
+}
+
+.icon{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:12px;
+
+    background:#153E90;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:30px;
+
+}
+
+.card span{
+
+    color:#666;
+
+    font-size:14px;
+
+}
+
+.card h2{
+
+    margin:6px 0 0;
+
+    color:#153E90;
+
+    font-size:28px;
+
+}
+
+
+/* ===========================
+   TABLE
+=========================== */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    table-layout:fixed;
+
+    margin-top:10px;
+
+}
+
+thead{
+
+    background:#153E90;
+
+    color:white;
+
+}
+
+th{
+
+    padding:14px;
+
+    border:1px solid #D5D5D5;
+
+    font-size:17px;
+
+    font-weight:700;
+
+}
+
+td{
+
+    padding:12px;
+
+    border:1px solid #D9D9D9;
+
+    font-size:15px;
+
+    vertical-align:middle;
+
+    word-wrap:break-word;
+
+}
+
+tbody tr:nth-child(odd){
+
+    background:#FFFFFF;
+
+}
+
+tbody tr:nth-child(even){
+
+    background:#F5F9FF;
+
+}
+
+
+/* Bangla Columns */
+
+th:nth-child(3),
+th:nth-child(5),
+
+td:nth-child(3),
+td:nth-child(5){
+
+    font-family:"Bangla";
+
+    font-size:16px;
+
+    line-height:1.7;
+
+}
+
+
+/* Width */
+
+th:nth-child(1),
+td:nth-child(1){
+
+    width:60px;
+
+    text-align:center;
+
+}
+
+th:nth-child(2){
+
+    width:170px;
+
+}
+
+th:nth-child(3){
+
+    width:180px;
+
+}
+
+th:nth-child(4){
+
+    width:300px;
+
+}
+
+th:nth-child(5){
+
+    width:300px;
+
+}
+
+th:nth-child(6){
+
+    width:170px;
+
+}
+
+/* ======================================
+   FOOTER
+====================================== */
+
+.footer{
+
+    margin-top:25px;
+
+    padding-top:15px;
+
+    border-top:2px solid #153E90;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    color:#555;
+
+    font-size:13px;
+
+}
+
+
+/* ======================================
+   PRINT
+====================================== */
+
+*{
+
+    box-sizing:border-box;
+
+}
+
+table{
+
+    page-break-inside:auto;
+
+}
+
+tr{
+
+    page-break-inside:avoid;
+
+    page-break-after:auto;
+
+}
+
+thead{
+
+    display:table-header-group;
+
+}
+
+tfoot{
+
+    display:table-footer-group;
+
+}
+
+img{
+
+    max-width:100%;
+
+}
+
+h1,h2,h3{
+
+    page-break-after:avoid;
+
+}
+
+
+/* ======================================
+   PAGE NUMBER
+====================================== */
+
+.pageNumber::after{
+
+    content:counter(page);
+
+}
+
+
+/* ======================================
+   TABLE HOVER (Browser Preview)
+====================================== */
+
+tbody tr:hover{
+
+    background:#EAF3FF;
+
+}
+
+
+/* ======================================
+   BETTER LOOK
+====================================== */
+
+th{
+
+    letter-spacing:.5px;
+
+}
+
+td{
+
+    color:#333;
+
+}
+
+.card{
+
+    transition:.3s;
+
+}
+
+.header{
+
+    padding-bottom:10px;
+
+}
+
+.footer span{
+
+    font-weight:500;
+
+}
+
+.title-box h1{
+
+    letter-spacing:.6px;
+
+}
